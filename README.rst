@@ -97,6 +97,16 @@ Installation
 To install PyMC on your system, see its 
 `installation section here <https://www.pymc.io/projects/docs/en/stable/installation.html>`__
 
+To install an environment that will run all notebooks in this repository, use `pixi. <https://pixi.sh/>`
+First clone the repository, then run
+
+.. code:: bash
+   cd pymc-examples/
+   pixi install
+   pixi run post-install
+
+The last command will configure the ``graphviz`` CLI and install a separate IPython kernel named ``_pixi-pymc-examples-repo`` pointing to this environment.
+
 Citing PyMC
 ============
 
