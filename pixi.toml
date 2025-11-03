@@ -1,36 +1,52 @@
 [project]
 authors = ["Chris Fonnesbeck <fonnesbeck@gmail.com>"]
 channels = ["conda-forge"]
-description = "Add a short description here"
+description = "Example notebooks demonstrating PyMC's capabilities"
 name = "pymc-examples"
-platforms = ["linux-64"]
-version = "0.1.0"
-
-[tasks]
+platforms = ["linux-64","osx-arm64"]
+version = "0.2.0"
 
 [dependencies]
-python = ">=3.12.5,<4"
-pymc = ">=5.16.2,<6"
+python = ">=3.13.9,<3.14"
+pymc = ">=5.26.1,<6"
 jupyter = ">=1.1.1,<2"
-ipykernel = ">=6.29.5,<7"
-ipywidgets = ">=8.1.5,<9"
-numpy = ">=1.26.4,<2"
-arviz = ">=0.21.0,<0.22"
-numpyro = ">=0.15.2,<0.16"
+ipykernel = ">=7.1.0,<8"
+ipywidgets = ">=8.1.7,<9"
+numpy = ">=2.3.4,<3"
+arviz = ">=0.22.0,<0.23"
+numpyro = ">=0.19.0,<0.20"
 seaborn = ">=0.13.2,<0.14"
-matplotlib = ">=3.9.2,<4"
-pandas = ">=2.2.2,<3"
-polars = ">=1.6.0,<2"
-esbonio = ">=0.16.4,<0.17"
+matplotlib = ">=3.10.7,<4"
+pandas = ">=2.3.3,<3"
+polars = ">=1.35.1,<2"
+esbonio = ">=1.0.0,<2"
 watermark = ">=2.5.0,<3"
-nutpie = ">=0.13.2,<0.14"
-numba = ">=0.60.0,<0.61"
-scikit-learn = ">=1.5.2,<2"
-blackjax = ">=1.2.3,<2"
-networkx = ">=3.4.2,<4"
-bokeh = ">=3.7.2,<4"
-plotly = ">=6.1.2,<7"
+nutpie = ">=0.16.2,<0.17"
+numba = ">=0.62.1,<0.63"
+scikit-learn = ">=1.7.2,<2"
+blackjax = ">=1.2.4,<2"
+networkx = ">=3.5,<4"
+bokeh = ">=3.8.0,<4"
+plotly = ">=6.3.1,<7"
+papermill = ">=2.6.0,<3"
+bambi = ">=0.16.0,<0.17"
+graphviz = ">=13.1.2,<14"
+pyreadr = ">=0.5.3,<0.6"
+pymc-bart = ">=0.11.0,<0.12"
+rich = ">=14.2.0,<15"
+lifelines = ">=0.30.0,<0.31"
+folium = ">=0.20.0,<0.21"
+libpysal = ">=4.13.0,<5"
+rasterio = ">=1.4.3,<2"
 
 [pypi-dependencies]
-pymc-extras = ">=0.2.0, <0.3"
-kaleido = ">=1.0.0, <2"
+pymc-extras = ">=0.5.0, <0.6"
+kaleido = ">=1.1.0, <2"
+
+[tasks]
+init-dot = "dot -c"
+setup-ipykernel-env = "python -m ipykernel install --user --name _pixi-pymc-examples-repo --display-name=\"Python (_pixi-pymc-examples-repo)\""
+
+[tasks.post-install]
+depends-on = ["init-dot", "setup-ipykernel-env"]
+
